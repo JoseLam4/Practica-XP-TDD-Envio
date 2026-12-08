@@ -24,15 +24,7 @@ public final class CalculadoraEnvio {
    * @throws IllegalArgumentException si {@code importePedido} es negativo o no es un número finito
    */
   public static double calcularCostoEnvio(double importePedido) {
-    validarImporte(importePedido);
-
-    if (importePedido >= UMBRAL_ENVIO_GRATIS) {
-      return COSTO_ENVIO_GRATIS;
-    }
-    if (importePedido >= UMBRAL_ENVIO_REDUCIDO) {
-      return COSTO_ENVIO_REDUCIDO;
-    }
-    return COSTO_ENVIO_ESTANDAR;
+    return calcularCostoEnvio(importePedido, false);
   }
 
   /**
@@ -44,8 +36,15 @@ public final class CalculadoraEnvio {
    * @throws IllegalArgumentException si {@code importePedido} es negativo o no es un número finito
    */
   public static double calcularCostoEnvio(double importePedido, boolean esClientePremium) {
-    // Pendiente de implementar la regla de clientes Premium (fase Red).
-    return calcularCostoEnvio(importePedido);
+    validarImporte(importePedido);
+
+    if (esClientePremium || importePedido >= UMBRAL_ENVIO_GRATIS) {
+      return COSTO_ENVIO_GRATIS;
+    }
+    if (importePedido >= UMBRAL_ENVIO_REDUCIDO) {
+      return COSTO_ENVIO_REDUCIDO;
+    }
+    return COSTO_ENVIO_ESTANDAR;
   }
 
   private static void validarImporte(double importePedido) {
