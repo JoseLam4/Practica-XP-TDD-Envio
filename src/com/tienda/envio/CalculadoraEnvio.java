@@ -35,6 +35,19 @@ public final class CalculadoraEnvio {
     return COSTO_ENVIO_ESTANDAR;
   }
 
+  /**
+   * Calcula el costo de envío considerando si el cliente es Premium.
+   *
+   * @param importePedido monto total del pedido (debe ser mayor o igual a cero)
+   * @param esClientePremium {@code true} si el cliente cuenta con membresía Premium
+   * @return costo de envío correspondiente
+   * @throws IllegalArgumentException si {@code importePedido} es negativo o no es un número finito
+   */
+  public static double calcularCostoEnvio(double importePedido, boolean esClientePremium) {
+    // Pendiente de implementar la regla de clientes Premium (fase Red).
+    return calcularCostoEnvio(importePedido);
+  }
+
   private static void validarImporte(double importePedido) {
     if (!Double.isFinite(importePedido) || importePedido < 0) {
       throw new IllegalArgumentException(

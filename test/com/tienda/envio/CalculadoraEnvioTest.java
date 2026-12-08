@@ -20,6 +20,7 @@ public final class CalculadoraEnvioTest {
     probarCasosBase();
     probarCasosFrontera();
     probarValidacionImporte();
+    probarClientesPremium();
 
     System.out.printf(Locale.US, "%nResumen: %d/%d pruebas exitosas.%n",
         pruebasEjecutadas - pruebasFallidas, pruebasEjecutadas);
@@ -53,6 +54,23 @@ public final class CalculadoraEnvioTest {
   private static void probarValidacionImporte() {
     verificarExcepcion("Importe negativo (-10.00) -> lanza IllegalArgumentException",
         () -> CalculadoraEnvio.calcularCostoEnvio(-10.00));
+  }
+
+  private static void probarClientesPremium() {
+    verificar("Cliente Premium con pedido de $200.00 -> envío gratis ($0.00)",
+        0.00, CalculadoraEnvio.calcularCostoEnvio(200.00, true));
+    verificar("Cliente Premium con frontera $499.99 -> envío gratis ($0.00)",
+        0.00, CalculadoraEnvio.calcularCostoEnvio(499.99, true));
+    verificar("Cliente Premium con pedido de $700.00 -> envío gratis ($0.00)",
+        0.00, CalculadoraEnvio.calcularCostoEnvio(700.00, true));
+    verificar("Cliente Premium con pedido de $1200.00 -> envío gratis ($0.00)",
+        0.00, CalculadoraEnvio.calcularCostoEnvio(1200.00, true));
+    verificar("Cliente estándar (no Premium) con $400.00 -> envío de $100.00",
+        100.00, CalculadoraEnvio.calcularCostoEnvio(400.00, false));
+    verificar("Cliente estándar (no Premium) con $700.00 -> envío de $50.00",
+        50.00, CalculadoraEnvio.calcularCostoEnvio(700.00, false));
+    verificarExcepcion("Cliente Premium con importe negativo -> lanza IllegalArgumentException",
+        () -> CalculadoraEnvio.calcularCostoEnvio(-5.00, true));
   }
 
   private static void verificar(String nombrePrueba, double esperado, double obtenido) {
